@@ -7,6 +7,12 @@ description: Drag and drop sources
 Use the **Files** view in the TerosHDL sidebar to add, move, or reorder source
 files in a project.
 
+## Before you start
+
+- [Create or load a project](./02-project.md) and select it as the current project.
+- Open the **Files** view in the TerosHDL sidebar. It shows the libraries and
+  source files of the selected project.
+
 ## Add files from outside the project
 
 Drag files from the VS Code Explorer, or another file browser where supported,
@@ -23,7 +29,9 @@ skipped with a warning.
 
 ## Move and reorder project sources
 
-Drag one or more sources within the **Files** view:
+Drag one or more sources within the **Files** view. To select several sources,
+click the first one and then hold `Ctrl` (`Cmd` on macOS) while clicking the
+others, or hold `Shift` to select a range. Then drag any of the selected sources:
 
 - Drop onto another source to move the dragged sources immediately before it.
 - Drop onto a library to move the sources to the end of that library.
