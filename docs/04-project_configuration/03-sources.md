@@ -14,6 +14,10 @@ Additionally, your current project and files will be used for the error checker 
 
 ## Adding sources to a project
 
+You can also add files and organize project sources by dragging and dropping
+them in the **Files** view. See [Drag and drop sources](./07-drag-and-drop.md)
+for details.
+
 <center>
 <img src={useBaseUrl('/img/projectConfiguration/sources.png')} />;
 </center>
