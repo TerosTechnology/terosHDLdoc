@@ -43,6 +43,20 @@ Before installing TerosHDL, you need to install some dependencies, which are sof
 4. [make](#4-make)
 5. [EDA Tools](#5-eda-tools)
 
+The tools required for a particular workflow depend on the features you use.
+The table summarizes the requirements described below:
+
+| Requirement | Required or optional | Purpose |
+|---|---|---|
+| VSCodium or VS Code | Required | Runs the TerosHDL extension. |
+| Python 3 | Required for Python-based workflows | Runs Python dependencies used by TerosHDL. |
+| `vunit-hdl` | Required for VUnit workflows | Provides the VUnit testing framework. |
+| `edalize` | Required for workflows using Edalize | Provides an interface to EDA tools. |
+| `yowasp-yosys` | Optional | Provides Yosys for the YOWASP schematic backend. |
+| `cocotb` | Optional | Provides a Python-based testbench framework. |
+| Make | Required for some external tool workflows | Runs tasks that use Make. |
+| EDA tools | Required for the selected tool-dependent features | Provide capabilities such as linting, simulation and synthesis. |
+
 ## 1. VSCodium/VSCode
 
 Install [VSCodium](https://vscodium.com/#install) or [VSCode](https://code.visualstudio.com/download).
@@ -51,6 +65,7 @@ Install [VSCodium](https://vscodium.com/#install) or [VSCode](https://code.visua
 
 Install Python3 in your OS:
 
+{/* Screenshot: Windows Python installer showing the "Add Python to PATH" option. */}
 
 <details>
 <summary>Windows Standalone</summary>
@@ -70,6 +85,8 @@ Install Python3 in your OS:
 
 8. To verify that pip is installed correctly, type <code>pip --version</code> in the command prompt and press Enter. This should display the version of pip you just installed.
 </details>
+
+{/* Screenshot: terminal showing successful Python and pip version checks. */}
 
 <details>
 <summary>Windows Anaconda</summary>
@@ -155,6 +172,8 @@ To make sure that TerosHDL is getting your Make binary correctly you need to con
 
 :::
 
+{/* Screenshot: TerosHDL General configuration showing the Make installation directory. */}
+
 Install **make** in your system:
 
 <Tabs>
@@ -207,6 +226,8 @@ Install **make** in your system:
 </Tabs>
 
 ## 5. EDA tools
+
+{/* Screenshot: TerosHDL configuration showing the installation path for an EDA tool. */}
 
 :::warning
 

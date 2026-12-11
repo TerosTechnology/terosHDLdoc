@@ -5,26 +5,40 @@ id: TerosHDL installation
 
 # How to install TerosHDL
 
-## From market
+## Install from the marketplace
 
-TerosHDL is present in [VSCodium market](https://open-vsx.org/extension/teros-technology/teroshdl) and [VSCode market](https://marketplace.visualstudio.com/items?itemName=teros-technology.teroshdl). 
+TerosHDL is available from [Open VSX](https://open-vsx.org/extension/teros-technology/teroshdl)
+for VSCodium and the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=teros-technology.teroshdl)
+for VS Code.
 
-The VSX market for VSCodium is a marketplace for VSCode extensions that are compatible with VSCodium, which is a free and open-source version of VSCode that is built from the same source code but without the Microsoft branding, telemetry, and licensing restrictions.
+1. Open VSCodium or VS Code.
+2. Open the **Extensions** view using its sidebar icon or <kbd>Ctrl+Shift+X</kbd>
+   on Windows and Linux, or <kbd>Cmd+Shift+X</kbd> on macOS.
+3. Search for `TerosHDL` and select the extension published by **Teros Technology**.
+4. Click **Install** and wait for installation to finish.
+5. If prompted, reload the editor. The TerosHDL icon should appear in the sidebar.
 
-To access the market for VSCodium/VSCode, you can follow these steps:
-
-1. Open VSCodium/VSCode.
-2. Click on the Extensions icon on the left-hand side of the window, or press <kbd>Ctrl+Shift+X</kbd> (Windows, Linux) or <kbd>Cmd+Shift+X</kbd> (macOS) to open the Extensions view.
-3. In the search bar at the top of the Extensions view, type the name of the extension you want to install. Alternatively, you can browse for extensions by clicking on the "Explore" or "Extensions" tabs.
-4. Once you have found the extension you want to install, click on the "Install" button next to its name.
-5. Wait for the extension to download and install. You can monitor the progress in the "Notifications" area at the bottom-right corner of the window.
-6. After the extension is installed, you may need to reload the editor for the changes to take effect. If so, you'll see a "Reload" button appear next to the extension in the Extensions view. Click on it to reload the editor.
-7. Once the editor has reloaded, the installed extension should be available for use.
+{/* Screenshot: Extensions view with the TerosHDL listing, publisher and Install button.
+    Place it here, replacing the existing marketplace image if appropriate. */}
 
 <p align="center">
 
 ![VSCodium](/img/market.png) 
 </p>
+
+## Update TerosHDL
+
+1. Open the **Extensions** view and select the installed TerosHDL extension.
+2. If an **Update** button is available, click it. Depending on your editor's
+   extension settings, updates may also be installed automatically.
+3. Reload the editor if prompted.
+
+## Uninstall TerosHDL
+
+1. Open the **Extensions** view and select the installed TerosHDL extension.
+2. Click **Uninstall**, or use the extension's gear menu and select
+   **Uninstall**.
+3. Reload the editor if prompted.
 
 ## TerosHDL beta version: from VSIX
 
