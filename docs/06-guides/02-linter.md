@@ -3,38 +3,27 @@ description: The linter provides real-time feedback to detect and highlight erro
 id: linter
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Linting (errors checking)
 
 TerosHDL checks your code for potential errors, bugs, and stylistic issues, helping you to write code that is more readable, maintainable, and error-free. 
 
 Overall, using TerosHDL linting in VSCode can help you write better code by catching errors and enforcing style guidelines, saving you time and reducing the risk of bugs and maintenance issues down the line.
 
-TerosHDL supports the following tools as <b>VHDL</b> linters:
+## Supported linters
 
-<p align="center">
-
-| Tool       | Description                                |
-|------------|--------------------------------------------|
-| VHDL-LS    | Built-in linter, you don't need extra installation |
-| GHDL       |                                            |
-| Modelsim   |                                            |
-| Vivado (xhdl)    |                                       |
-
-</p>
-
-
-TerosHDL supports the following tools as <b>Verilog/SystemVerilog</b> linters:
-
-<p align="center">
-
-| Tool       | Description |
-|------------|-------------|
-| Icarus     | iverilog    |
-| Modelsim   |             |
-| Verilator  |             |
-| Vivado (xvlog)    |       |
-
-</p>
+| Language | Tool | Notes |
+|---|---|---|
+| VHDL | VHDL-LS | Bundled language server; its diagnostics depend on the VHDL language feature configuration. |
+| VHDL | GHDL | External compiler and simulator. |
+| VHDL | NVC | External VHDL compiler and simulator. |
+| VHDL | ModelSim | Uses the ModelSim VHDL tools. |
+| VHDL | Vivado | Uses `xvhdl`. |
+| Verilog/SystemVerilog | Icarus | Uses `iverilog`. |
+| Verilog/SystemVerilog | ModelSim | Uses the ModelSim Verilog tools. |
+| Verilog/SystemVerilog | Verilator | External linting and simulation tool. |
+| Verilog/SystemVerilog | Vivado | Uses `xvlog`. |
 
 
 :::danger
@@ -47,11 +36,25 @@ Only VHDL-LS for VHDL supports multiple files.
 
 ## Configuration
 
-You need to install the linter (Vivado, GHDL...) and configure the path in: `TerosHDL configuration >> Tools >> Tool name >> Installation path` Yo need to set the directory where the binary is located.
+Install the external linter you want to use and configure its binary directory
+in `TerosHDL configuration >> Tools >> Tool name >> Installation path`.
 
 Under the configuration menu, you'll find <i>Linter Settings</i>.
 
 TerosHDL allows you to pass arguments for each linter tool. E.g: `--std=08 --ieee=synopsys`
+
+## Example: a syntax error
+
+In a VHDL file, omitting the semicolon after a signal declaration is a syntax
+error:
+
+```vhdl
+signal ready : std_logic
+```
+
+With a VHDL linter enabled, inspect the diagnostic in the editor or
+**Problems**, then add the missing semicolon. Exact messages depend on the
+selected linter.
 
 ## Checking errors
 Once configuration was performed correctly, TerosHDL will route all errors from your chosen linter to VSCode built in error system.

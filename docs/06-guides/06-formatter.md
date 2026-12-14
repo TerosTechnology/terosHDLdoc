@@ -1,76 +1,96 @@
 ---
-description: It ensures clean and consistent code structure by automatically adjusting it according to best practices.
+description: Format VHDL, Verilog and SystemVerilog code.
 id: formatter
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Code Formatting
 
-TerosHDL restructures source code to comply with a specific code style. This can include formatting code indentation, line spacing, bracket placement, and other elements to make the code more readable and consistent.
+TerosHDL formats HDL code using the selected backend. The available options
+and output depend on the language and formatter configuration.
 
-The main goal of a code formatter is to enhance the clarity and maintainability of code by enforcing a consistent coding style across a project or team. Code formatters are commonly used in software development to improve code quality, readability, and maintainability, and to reduce the time and effort required for code reviews and maintenance.
+## Available formatters
 
-TerosHDL supports the following tools as `VHDL` formatters:
-* ***Standalone***: built-in formatter, you don't need extra installation.
-* ***VSG***: it needs Python3.
-
-TerosHDL supports the following tools as `Verilog/SystemVerilog` formatters:
-* ***iStyle***: built-in formatter, you don't need extra installation.
-* ***s3sv***: it needs Python3.
-* ***Verible***
+| Language | Formatter | Requirements |
+|---|---|---|
+| VHDL | Standalone | Included with TerosHDL. |
+| VHDL | VSG | Install VSG and make its executable available on `PATH` or configure its installation directory. |
+| Verilog/SystemVerilog | iStyle | Included with TerosHDL. |
+| Verilog/SystemVerilog | s3sv | Configure Python 3; the formatter script is included. |
+| Verilog/SystemVerilog | Verible | Install Verible and make its formatter executable available on `PATH` or configure its installation directory. |
 
 ## Configuration
 
-### General
-
-In `TerosHDL Configuration >> Formatter >> Tool name` you can configure each tool. In `TerosHDL Configuration >> Formatter` you can select the tool backend.
+In **TerosHDL Configuration > Formatter**, select the VHDL and
+Verilog/SystemVerilog backends. Configure their options in the corresponding
+formatter sections. Project settings can override the global settings.
 
 ### Verible
 
-The Verible tool suite includes a code formatter, which automatically reformats HDL code to conform to a specific style guide or coding standard, as well as a code linter, which identifies and reports issues with HDL code that violate recommended coding practices.
-
-Verible is designed to help developers improve the quality and consistency of their HDL code, while also reducing the time and effort required for manual code reviews and maintenance.
-
-1. Download the Verible formatter from the GitHub repository or from the official website.
-2. Extract the downloaded file to a folder of your choice.
-3. Add the folder containing the Verible formatter executable to your system's PATH environment variable.
-4. Verify the installation by opening a command prompt and running the command verible-verilog-format --help. This should display the help message for the Verible formatter.
-
-:::note
-
-Alternatively you can configure the Verible binary path in: `TerosHDL configuration >> Tools >> Verible >> Installation path`. E.g: `/home/carlos/Downloads/verible-v0.0-3253-gf85c768c/bin`
-
-:::
+Install [Verible](https://github.com/chipsalliance/verible) and check that
+`verible-verilog-format --help` works in a terminal. Alternatively, configure
+the directory containing the binary in **Tools > Verible > Installation
+path**.
 
 ### VSG
 
-VHDL Style Guide (VSG) provides coding style guide enforcement for VHDL code. [Check the full documentation.](https://vhdl-style-guide.readthedocs.io/en/latest/index.html)
-
-1. [Install and configure Python3](../02-installation_checklist/01-prerequisites.md#2-python3).
-3. Install VSG: `pip install vsg`
+Install [VSG](https://vhdl-style-guide.readthedocs.io/en/latest/index.html)
+in a Python environment, for example with `python -m pip install vsg`.
+Make its `vsg` executable available on `PATH` or configure its binary
+directory in **Tools > VSG**.
 
 ### s3sv
 
-1. [Install and configure Python3](../02-installation_checklist/01-prerequisites.md#2-python3).
+[Configure Python 3](../02-installation_checklist/01-prerequisites.md#2-python3)
+and select **s3sv** as the Verilog/SystemVerilog formatter.
 
-## Code formatting
+## Format code
 
-### From command menu
+1. Open a VHDL, Verilog or SystemVerilog file.
+2. Open the Command Palette and run **Format Document**, or use the TerosHDL
+   formatting button in the editor toolbar.
+3. If prompted to choose a formatter, select TerosHDL. Review the changes
+   before saving.
 
-1. Open the file that you want to format.
-2. Open the Command Palette by pressing <kbd>Ctrl + Shift + P</kbd> on Windows or Linux, or <kbd>Command + Shift + P</kbd> on Mac.
-3. Type "Format Document" in the Command Palette and select it. This will format the entire document. 
+Default **Format Document** shortcuts are `Shift+Alt+F` on Windows,
+`Ctrl+Shift+I` on Linux and `Shift+Option+F` on macOS. Bindings can be
+changed in the editor's Keyboard Shortcuts settings.
 
-### Using command shortcuts
+<div align="center">
+  <img
+    src={useBaseUrl('/img/formatter.png')}
+    alt="TerosHDL formatting button in the editor"
+    width="600"
+  />
+</div>
 
-1. Open the file that you want to format.
-2. Press <kbd>Shift + Alt + F</kbd> on Windows/Linux or <kbd>Shift + Option + F</kbd> on Mac to format the entire document.
+## Example
 
-### From TerosHDL editor button
+With **iStyle** selected for Verilog/SystemVerilog, open a Verilog file
+containing:
 
-<p align="center">
+```verilog
+module and_gate(input wire a, b, output wire y);
+assign y=a&b;
+endmodule
+```
 
-![Code formatting](/img/formatter.png) 
-</p>
+Run **Format Document**. With the default iStyle settings, the assignment is
+indented:
 
+```verilog
+module and_gate(input wire a, b, output wire y);
+  assign y=a&b;
+endmodule
+```
 
+The exact output can differ with another formatter or configuration.
 
+## Troubleshooting
+
+If formatting fails, check the selected backend, its installation and
+configuration, and the file's language mode. Check **Output > TerosHDL:
+Global** for formatter errors and the command. You can also run
+[Verify Setup](../02-installation_checklist/03-validation.md) to check the
+configured formatter.

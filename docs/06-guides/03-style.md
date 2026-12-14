@@ -3,24 +3,34 @@ description: The style linter focuses on ensuring that your code follows consist
 id: style
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Linting (style checking)
 
 TerosHDL analyzes your code to ensure that it conforms to a set of pre-defined style rules or guidelines. In other words, it checks your code for style violations and suggests changes to bring it in line with the specified style rules.
 
-TerosHDL supports the following tools as <b>VHDL</b> style linters:
-* [VSG](https://github.com/jeremiah-c-leary/vhdl-style-guide#installation)
+## Supported style linters
 
-TerosHDL supports the following tools as <b>Verilog/SystemVerilog</b> style linters:
-* [Verible](https://github.com/chipsalliance/verible#installation-1)
-
+| Language | Tool | Purpose |
+|---|---|---|
+| VHDL | [VSG](https://github.com/jeremiah-c-leary/vhdl-style-guide#installation) | Checks VHDL against configurable style rules. |
+| Verilog/SystemVerilog | [Verible](https://github.com/chipsalliance/verible#installation-1) | Checks Verilog/SystemVerilog against configurable style rules. |
 
 ## Configuration
 
-You need to install the linter (Verible...) and configure the path in: `TerosHDL configuration -> Tools -> Tool name -> Installation path` Yo need to set the directory where the binary is located. E.g. for Verible: `/home/carlos/Downloads/verible-v0.0-3253-gf85c768c/bin`
+Install the style linter and configure its binary directory in
+`TerosHDL configuration -> Tools -> Tool name -> Installation path`.
 
 Under the configuration menu, you'll find <i>Linter Settings</i>.
 
 TerosHDL allows you to pass arguments for each linter tool. E.g: `--rules="enum-name-style,+line-length=length:80,-no-tabs"`
+
+## Example: a line that is too long
+
+With Verible's `line-length` rule enabled and configured with a limit of 80
+characters, a source line longer than that limit can be reported in
+**Problems**. Split the line or adjust the rule to match your project's style.
+The available diagnostics depend on the selected tool and its rules.
 
 ## Checking errors
 Once configuration was performed correctly, TerosHDL will route all errors from your chosen style-checker to VScode's built in error system.

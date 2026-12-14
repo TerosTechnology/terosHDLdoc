@@ -1,6 +1,9 @@
 ---
 description: using the schematic viewer
 ---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Usage
 
 ## Basic usage 
@@ -15,6 +18,21 @@ To view the schematic for the current file you have open, click "Netlist viewer"
 
 This will open a new window with the current schematic of the design.
 
+For a small Verilog example, save the following as `and_gate.v` and open it
+with a supported Verilog backend selected:
+
+```verilog
+module and_gate(input wire a, b, output wire y);
+    assign y = a & b;
+endmodule
+```
+
+<div align="center">
+  <img
+    src={useBaseUrl('/img/state_machine_viewer/schematic_viewer.gif')}
+    width="600"
+  />
+</div>
 
 <p align="center">
 <i>Image 2: Opened schematic </i>
@@ -23,7 +41,7 @@ This will open a new window with the current schematic of the design.
 </p>
 
 
-as long as the schematic viewer is opened, any changes done in the file will automatically update the schematic.
+As long as the schematic viewer is opened, any changes done in the file will automatically update the schematic.
 
 
 ## Usage report

@@ -2,18 +2,27 @@
 description: Getting Started
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Getting Started
 
 ## Tutorial
 
-You have [some examples](https://github.com/TerosTechnology/teroshdl-examples/tree/main/documenter/examples). Or you can add a project with all the samples from the TerosHDL project manager using [Load Example](../../04-project_configuration/02-project.md#creating-and-importing-projects)
+You have [some examples](https://github.com/TerosTechnology/teroshdl-examples/tree/main/documenter/examples). Or you can add a project with the samples from the TerosHDL project manager using **Load an example project**; see [projects](../../04-project_configuration/02-project.md).
 
 ## Configuration
 
 A special symbol can be configured to identify the comments to be extracted from the HDL file. The special symbol must follow the comment characters of the language that is being used.
 
-By default TerosHDL uses "!" as symbol but you can configure it in: ``TerosHDL >> Configuration >> Documenter >> General``
+By default TerosHDL uses "!" as the symbol. Configure the VHDL and Verilog
+symbols in **TerosHDL Configuration > Documentation**.
 
+<div align="center">
+  <img
+    src={useBaseUrl('/img/editor/symbols.png')}
+    width="500"
+  />
+</div>
 
 ```vhdl
 -- Other comment not included
@@ -37,4 +46,18 @@ module flipflop (q,qbar,clk);
         output reg q; //! Port 0
         output qbar; //! Port 1
         input clk; //! Clock
+endmodule
 ```
+
+## Preview the documentation
+
+Open an HDL file with documentation comments and select **Module
+documentation preview** from the editor toolbar. TerosHDL opens a preview
+of the extracted documentation.
+
+<div align="center">
+  <img
+    src={useBaseUrl('/img/editor/module_docu.png')}
+    width="650"
+  />
+</div>

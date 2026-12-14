@@ -2,6 +2,8 @@
 description: usage of state machine 
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Getting started
 
 TerosHDL attempts to recognize any state machines used in the Verilog/SV/VHDL code.
@@ -18,10 +20,12 @@ Currently TerosHDL does not support all types of FSMs. Some not supported statem
 ## Usage
 While having an HDL file open, you can click on the state machine viewer on the top right of the editor:
 
-<p align="center">
-
-![State Machine Viewer Button](/img/state_machine_viewer/sm-button.png) 
-</p>
+<div align="center">
+  <img
+    src={useBaseUrl('/img/state_machine_viewer/usage_sm.gif')}
+    width="650"
+  />
+</div>
 
 This will pop up a new window with all of the state machines found in this file:
 
@@ -32,7 +36,6 @@ This will pop up a new window with all of the state machines found in this file:
 
 
 When you click on one of the state arrows, or the state themselves; TerosHDL will highlight the corresponding code area which causes this change.
-
 
 :::tip
 Any State machines that we're detected will also be added to the documentation of the file
