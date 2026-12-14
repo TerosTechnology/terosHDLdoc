@@ -6,7 +6,11 @@ description: Getting started
 
 ## Configuration
 
-To run a tool in TerosHDL, you need to first select it in the Tools section of the General tab in the TerosHDL configuration menu.
+To run a tool in TerosHDL, select it in **Configuration > Tools > General**.
+Configure its installation directory if the executable is not on `PATH`.
+Project settings can override global settings; use
+[Verify Setup](../02-installation_checklist/03-validation.md) to check the
+selected configuration.
 
 In the Tools section, you will see a list of available tools that can be run in TerosHDL. To select a tool, simply click on its name in the list. 
 
@@ -14,7 +18,7 @@ In the Tools section, you will see a list of available tools that can be run in 
 
 ## Project creation
 
-In TerosHDL, you have several options for creating and loading projects. You can create an empty project, load an existing project, or load a project from a VUnit run.py file or example project.
+In TerosHDL, you have several options for creating and loading projects. You can create an empty project, load an existing project, or load a project from a VUnit run.py file or example project. See [Creating and Importing Projects](../04-project_configuration/02-project.md).
 
 - To create an empty project, simply click on the "Add project" button in the TerosHDL project view and select `Empty project`. This will create a new project with no files or libraries.
 
@@ -30,7 +34,7 @@ Regardless of how you choose to create or load a project, once it is loaded into
 
 ## Adding sources
 
-Click you your project (you can see the `current` at the end of the name).
+Select your project in **Projects**, then add its sources in **Files**.
 
 <p align="center">
 
@@ -55,14 +59,19 @@ file_2.vhd
 or
 
 ```
-file_1.vhd, lib_0
+lib_0, file_1.vhd
 file_2.vhd
-file_3.vhd, lib_0
+lib_0, file_3.vhd
 ```
+
+Paths are relative to the CSV file unless they are absolute. See
+[Sources and libraries](../04-project_configuration/03-sources.md#adding-sources-to-a-project)
+for the format and malformed-line warnings.
 
 ## Running your tool
 
-In the TerosHDL Sources View select your top level file. When you select a file as top level in the project you can see (current) at the end of the name.
+In the TerosHDL **Files** view, select the top-level source for your design
+or testbench.
 
 <p align="center">
 
@@ -70,7 +79,8 @@ In the TerosHDL Sources View select your top level file. When you select a file 
 </p>
 
 
-In the TerosHDL Run View click on `Play` button. You will see the message "TerosHDL: tool running" in the left bottom corner. And the live log in `Output >> TerosHDL: Tool Manager`.
+In **Tasks**, run the task provided by the selected tool. Inspect its status
+and **Output > TerosHDL: Tool Manager** for logs.
 
 
 <p align="center">
@@ -78,9 +88,8 @@ In the TerosHDL Run View click on `Play` button. You will see the message "Teros
 ![Views](/img/tool_manager/run/all.png)
 </p>
 
-Once a simulation or implementation has finished running in TerosHDL, the user can navigate through the generated artifacts. When the user clicks on a report, a webview will be opened showing the report. When the user clicks on a waveform, the waveform viewer will be opened.
-
-In addition to navigating through the generated artifacts, users can also check the file created by TerosHDL to execute the project in the Summary section.
+Available reports, waveforms and generated files depend on the selected tool
+and task. Configure a compatible waveform viewer before opening a waveform.
 
 <p align="center">
 
@@ -91,8 +100,10 @@ In addition to navigating through the generated artifacts, users can also check 
 
 - [GHDL](./04-ghdl.md)
 - [Yosys](./05-yosys.md)
-- [NVC](./06.nvc.md)
+- [NVC](./06-nvc.md)
 - [nextpnr](./07-nextpnr.md)
+- [Quartus](./02-quartus/01-getting-started.md)
+- [Raptor](./03-raptor.md)
 
 
 ## Cleaning your project

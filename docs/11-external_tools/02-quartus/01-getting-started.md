@@ -13,19 +13,20 @@ TerosHDL provides a comprehensive development experience with Intel® Quartus® 
 
 # Configuration
 
-## Quartus@ installation path
+## Quartus installation path
 
-As first option TerosHDL will try to get the Intel@ Quartus@ path from your settings:
+TerosHDL looks for the Quartus binary directory in this order:
 
-1. ```TerosHDL Settings >> Tools >> Quartus >> Installation Path```
+1. **TerosHDL Settings > Tools > Quartus > Installation Path**.
 
-If it doesn't work TerosHDL will use the following environment variables (in order) to search for the Intel@ Quartus@ installation path:
+2. `QUARTUS_ROOTDIR`, then `QSYS_ROOTDIR`.
+3. The system `PATH` when neither is configured.
 
-2. `QUARTUS_ROOTDIR`. E.g: `/home/carlos/intelFPGA_pro/23.3/quartus`
-3. `QSYS_ROOTDIR`. E.g: `/home/carlos/intelFPGA_pro/23.3/qsys/bin`
-4. If both environment variables are empty TerosHDL will use the System Path.
+Use the directory containing the Quartus executable for the configured
+installation path. Run [Verify Setup](../../02-installation_checklist/03-validation.md)
+and check the relevant output if Quartus cannot be found.
 
-## Quartus@ configuration
+## Quartus configuration
 
 ### Project settings
 

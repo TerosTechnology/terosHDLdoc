@@ -18,7 +18,8 @@ You can add sources either from the Intel® Quartus® application or from TerosH
 When the current active project is of the Intel® Quartus® type, TerosHDL loads it in the task manager. Clicking on any of them will start their execution.
 You will be able to see in real time the percentage completed, the elapsed time, and the final result.
 
-Additionally, with the stop button, you can halt the current task, and by clicking on the trash can icon, you can clear the entire project.
+Use the stop button to halt a running task. The trash can invokes project
+cleanup; review which generated outputs you need before using it.
 
 <p align="center">
 
@@ -29,7 +30,7 @@ Additionally, with the stop button, you can halt the current task, and by clicki
 
 :::info
 
-If you want to see the *Log Tabl*e first you have to open ***TEROSHDL: LOG REPORT*** view.
+To see the log table, first open the **TEROSHDL: LOG REPORT** view.
 
 :::
 

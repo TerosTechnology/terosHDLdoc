@@ -54,7 +54,7 @@ TerosHDL provides several GHDL tasks accessible through the Tasks panel. These t
 
 **How it works**:
 - Scans all VHDL files in your project
-- Uses the VHDL standard detected from your files (or forces a specific one if configured)
+- Uses the configured VHDL standard
 - Groups files by their logical libraries
 - Reports syntax errors immediately
 - Does not generate any output files
@@ -75,7 +75,9 @@ TerosHDL provides several GHDL tasks accessible through the Tasks panel. These t
 - For final testing before deployment
 - When you need waveform output for debugging
 
-**The workflow includes three sequential steps**:
+**The workflow includes three sequential steps**. Before launching it, check
+the compilation order and library assignments in the
+[sources guide](../04-project_configuration/03-sources.md).
 
 #### 1. GHDL Analyze
 **Purpose**: Compiles VHDL files and builds/updates the library database.
@@ -99,7 +101,8 @@ TerosHDL provides several GHDL tasks accessible through the Tasks panel. These t
 **Purpose**: Runs the actual simulation and generates results.
 
 **What happens**:
-- **Automatically removes old waveform files** (`wave.*`) to ensure clean results
+- Removes existing files named `wave` with an extension in the project
+  directory before simulation, including when **Run All** is launched
 - Executes the simulation with your configured time limits
 - Generates waveform files in your chosen format (VCD, GHW, or FST)
 - Applies all run-time options and signal tracing
@@ -132,8 +135,9 @@ Run only the simulation step. Useful when:
 **Purpose**: Opens the generated waveform files in your configured viewer.
 
 **What it does**:
-- Searches for waveform files (`.vcd`, `.ghw`, `.fst`) in the project directory
-- Opens the found waveform files using your configured viewer
+- Finds a file whose name starts with `wave` in the project directory
+- Opens the found file using your configured viewer; if several files match,
+  check that it is the intended waveform
 - Provides easy access to simulation results
 
 **When to use**:
@@ -144,7 +148,8 @@ Run only the simulation step. Useful when:
 **Supported viewers**:
 - **GTKWave** - External professional waveform viewer
 - **VaporView** - VS Code extension for waveform viewing
-- **Built-in tool viewers** - When available
+- **Tool GUI** - The generic waveform-opening command does not currently
+  implement a handler for this option
 
 **Supported formats**: GHW, VCD, FST
 
@@ -175,7 +180,6 @@ Run only the simulation step. Useful when:
 | **Elaborate** | Test design binding and connectivity | Fast | Simulation model |
 | **Simulate** | Generate results and waveforms | Moderate | Waveforms, logs |
 | **Run All** | Complete workflow, final testing | Full time | Complete results |
-c
 ## Configuration Options
 
 All GHDL settings are accessible through TerosHDL's configuration interface.
@@ -191,7 +195,8 @@ All GHDL settings are accessible through TerosHDL's configuration interface.
 ### VHDL Language Settings
 
 **VHDL Standard Version**: Control which VHDL standard to use
-- `Auto-detect from file`: Automatically detect from your VHDL files (recommended)
+- `Auto-detect from file`: the current GHDL task implementation uses VHDL-2008
+  for this selection
 - `Force VHDL-87/93/2002/2008/2019`: Override with specific standard
 
 **IEEE Library**: Choose IEEE library implementation
@@ -206,9 +211,15 @@ All GHDL settings are accessible through TerosHDL's configuration interface.
 
 ### Library Management
 
-**Work Library**: Name of the default working library (usually "work")
+**Work Library**: Fallback library name used when analyzing a source without
+a library assignment (normally `work`)
 
 **Library Paths**: Additional directories to search for VHDL libraries
+
+Analysis groups files by their assigned libraries. The current elaboration
+and simulation tasks do not pass a work-library option to GHDL, which
+therefore uses its default `work` library. If GHDL cannot find the testbench,
+check that it was analyzed into `work`.
 
 ### Stage-Specific Options
 
@@ -354,7 +365,8 @@ All GHDL settings are accessible through TerosHDL's configuration interface.
 - Check library path configuration
 - Verify library directory structure
 - Ensure all required libraries are properly compiled
-- Check file library assignments
+- Check file library assignments and the default `work` library; see
+  [Library Management](#library-management)
 
 ### Performance Tips
 

@@ -8,11 +8,11 @@ description: Yosys
 1. [Introduction](#introduction)
 2. [Project Setup](#project-setup)
 3. [Yosys Tasks Overview](#yosys-tasks-overview)
-4. [Using the Show Feature](#using-the-show-feature)
+4. [Show Schematic](#show-schematic)
 5. [Resource Utilization Analysis](#resource-utilization-analysis)
 6. [Workflow: Changing Configuration Between Stages](#workflow-changing-configuration-between-stages)
 7. [Saving Design Between Stages](#saving-design-between-stages)
-8. [Important Yosys Configuration Options](#important-yosys-configuration-options)
+8. [Configuration Tips](#configuration-tips)
 
 ## Introduction
 
@@ -43,10 +43,11 @@ TerosHDL provides several Yosys tasks that follow the typical synthesis workflow
 ![alt text](../../static/img/yosys/tasks.png)
 
 ### 1. Compile All
-- **Purpose**: Run all the stages
+- **Purpose**: Run Load Files, Analyze and Elaborate in sequence.
+  Run **Synthesis** separately when you need a synthesized netlist.
 
 ### 2. Load Files
-- **Purpose**: Loads the compiled files into Yosys memory
+- **Purpose**: Reads Verilog and SystemVerilog sources into Yosys
 - **What it does**:
   - Reads the parsed Verilog/SystemVerilog files into Yosys
   - Creates an internal representation of your design
@@ -54,8 +55,7 @@ TerosHDL provides several Yosys tasks that follow the typical synthesis workflow
 ### 3. Analyze
 - **Purpose**: Analyzes the design for structural issues
 - **What it does**:
-  - Performs design rule checks
-  - Identifies potential issues like unconnected signals
+  - Runs checks when enabled in the configuration
   - Analyzes the design hierarchy and dependencies
 
 ### 4. Elaborate
@@ -134,7 +134,9 @@ The Resource Utilization feature provides detailed statistics about your design:
 - Shows optimization results and technology mapping
 
 ## Workflow: Changing Configuration Between Stages
-You can modify your design and configuration between synthesis stages. You can also compare resource usage and schematics between stages. Here is an example comparing them between the Elaborate and Synthesis stages:
+You can change stage-specific configuration between tasks. If you change
+source files or an earlier stage's settings, rerun the affected stage and
+its successors before inspecting results.
 
 ![alt text](../../static/img/yosys/compare.png)
 
@@ -144,9 +146,12 @@ You can modify your design and configuration between synthesis stages. You can a
 Yosys TerosHDL integration automatically saves design state between tasks.
 
 ### Automatic State Management
-- TerosHDL automatically saves the design state after each task
-- State files are stored in the project's build directory
-- Each task can resume from the previous task's output
+- Compilation stages save RTLIL state files in the project directory.
+- Individual stages use the preceding stage's saved state.
+- Show Schematic and Resource Utilization select the most advanced state file
+  that exists, not necessarily the most recently generated one. An older
+  synthesis state can therefore be selected after rerunning only Elaborate.
+  Rerun Synthesis for current synthesized results.
 
 
 ### Configuration Tips

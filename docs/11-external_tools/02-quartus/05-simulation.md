@@ -17,7 +17,7 @@ Set the mode in which Quartus will run the simulation: Batch mode or GUI.
 
 :::info
 
-Before to run a simulation you have to execute the ***Analysis & Elaboration*** task.
+Before running a simulation, execute **Analysis & Elaboration**.
 
 :::
 
@@ -49,7 +49,8 @@ Before to run a simulation you have to execute the ***Analysis & Elaboration*** 
 ![Quartus](/img/tool_manager/tools/quartus/simulation_run.png)
 </p>
 
-5. If you are running the simulation in batch mode you can check the results in the ***Testbench - Output*** view.
+5. If you are running the simulation in batch mode, check the results in the
+   **Testbench - Output** view and inspect the tool logs for errors.
 
 <p align="center">
 
