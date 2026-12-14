@@ -2,29 +2,39 @@
 description: Configuration
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Configuration
 
-In TerosHDL, there are two types of configurations:
-
-    - **General**: this is applied to all projects and the tool globally.
-    - **Project-specific configuration**: this only applies to the files in the current project.
-
-By default, all projects use the global configuration. However, if users need to adapt to specific project requirements, they can do so by customizing the project-specific configuration.. However, if users need to adapt to specific project requirements, they can do so by customizing the project-specific configuration. When changes are made at the project level, these settings override the general configuration for that particular project.
-
-With project-specific configuration, settings can be customized for individual projects, ensuring that each project's unique requirements are met without affecting other projects. 
-
-When a parameter is altered in the project-specific configuration, a label or indicator becomes visible. This label serves as a clear visual cue, signaling that the particular setting deviates from the general configuration. 
+TerosHDL provides global settings and settings for individual projects.
+Project-specific settings can override the corresponding global settings.
 
 ## Global Configuration
 
+Use **Global Settings** for preferences shared across TerosHDL projects.
+For example, configure the Python and Make paths, select external tools, or
+adjust linter and formatter settings. Open the global configuration from the
+**Configuration** section of the TerosHDL sidebar.
+
+After configuring the tools you need, use [Verify Setup](../02-installation_checklist/03-validation.md)
+to check their configuration.
+
 <p align="center">
 
-![image](/img/getting_started/global_config.png) 
+![TerosHDL global settings](/img/getting_started/global_config.png)
 </p>
 
 ## Project Configuration
 
+Use **Project Settings** when one project needs settings that differ from the
+global configuration, such as a different external tool or tool options. Open
+the configuration for that project from the **Projects** view. Changes made
+there apply to that project rather than changing the global settings.
+
+An indicator appears next to a setting that differs from its global value.
+This helps you identify project-specific overrides.
+
 <p align="center">
 
-![image](/img/getting_started/prj_config.png) 
+![TerosHDL project settings](/img/getting_started/prj_config.png)
 </p>

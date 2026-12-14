@@ -18,9 +18,6 @@ for VS Code.
 4. Click **Install** and wait for installation to finish.
 5. If prompted, reload the editor. The TerosHDL icon should appear in the sidebar.
 
-{/* Screenshot: Extensions view with the TerosHDL listing, publisher and Install button.
-    Place it here, replacing the existing marketplace image if appropriate. */}
-
 <p align="center">
 
 ![VSCodium](/img/market.png) 

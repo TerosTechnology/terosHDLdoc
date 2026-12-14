@@ -3,6 +3,8 @@ description: What is TerosHDL?
 id: intro
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # What is TerosHDL?
 
 <p align="center">
@@ -23,7 +25,7 @@ Explore its main features in these guides:
 
 - [Project management](./04-project_configuration/02-project.md): create or
   import projects and manage their sources and libraries.
-- [Editor tools](./06-guides/01-editor/02-syntaxt.md): syntax highlighting,
+- [Editor tools](./06-guides/01-editor/02-syntax.md): syntax highlighting,
   navigation, hover information, snippets and other editing utilities.
 - [Error checking](./06-guides/02-linter.md) and
   [style checking](./06-guides/03-style.md): find problems in HDL code.
@@ -39,9 +41,6 @@ Explore its main features in these guides:
 
 Start with the [installation checklist](./02-installation_checklist/01-prerequisites.md)
 and the [walkthrough](./03-getting_started/02-walkthrough.md).
-
-{/* GIF: overview of the editor, project sidebar and a TerosHDL feature in use.
-    Place it here, replacing the existing overview GIF if appropriate. */}
 
 <p align="center">
 

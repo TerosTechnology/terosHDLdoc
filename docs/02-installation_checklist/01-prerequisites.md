@@ -7,6 +7,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 export const PATH = '${PATH}'
 import Mermaid from '@theme/Mermaid';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Prerequisites
 
@@ -63,10 +64,6 @@ Install [VSCodium](https://vscodium.com/#install) or [VSCode](https://code.visua
 
 ## 2. Python3
 
-Install Python3 in your OS:
-
-{/* Screenshot: Windows Python installer showing the "Add Python to PATH" option. */}
-
 <details>
 <summary>Windows Standalone</summary>
 1. Go to the Python website and download the latest version of Python3 for Windows: <a href="https://www.python.org/downloads/windows">https://www.python.org/downloads/windows</a>
@@ -85,8 +82,6 @@ Install Python3 in your OS:
 
 8. To verify that pip is installed correctly, type <code>pip --version</code> in the command prompt and press Enter. This should display the version of pip you just installed.
 </details>
-
-{/* Screenshot: terminal showing successful Python and pip version checks. */}
 
 <details>
 <summary>Windows Anaconda</summary>
@@ -172,8 +167,6 @@ To make sure that TerosHDL is getting your Make binary correctly you need to con
 
 :::
 
-{/* Screenshot: TerosHDL General configuration showing the Make installation directory. */}
-
 Install **make** in your system:
 
 <Tabs>
@@ -227,8 +220,6 @@ Install **make** in your system:
 
 ## 5. EDA tools
 
-{/* Screenshot: TerosHDL configuration showing the installation path for an EDA tool. */}
-
 :::warning
 
 To use the Verilog/SystemVerilog linter (error checking), you need to install: Vivado, ModelSim, Icarus, or Verilator.
@@ -242,3 +233,7 @@ formal hardware verification, place & route, FPGA programming, and testing with 
 Migen, and Amaranth.
 
 After that, you only need to configure the path to the binaries.
+
+<center>
+<img src={useBaseUrl('/img/installationChecklist/inst_path_ghdl_example.png')} />
+</center>

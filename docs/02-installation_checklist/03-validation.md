@@ -49,8 +49,10 @@ An optional dependency such as `cocotb` can be reported as missing without
 being needed for your workflow. A successful configuration check does not
 guarantee that every project or task will run successfully.
 
-{/* Screenshot: Verify Setup report in the TerosHDL: Global output channel,
-    showing a failed check and its detailed message. */}
+<center>
+<img src={useBaseUrl('/img/installationChecklist/verifysetup_and_fail.png')} />
+</center>
+Example Verify Setup report showing successful and failed checks.
 
 ## Resolve failed checks
 
