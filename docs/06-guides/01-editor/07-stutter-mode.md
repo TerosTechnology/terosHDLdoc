@@ -1,6 +1,9 @@
 ---
 description: Stutter mode.
+slug: /guides/editor/shutter_mode
 ---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Stutter mode
 
@@ -49,7 +52,7 @@ Enable via `TerosHDL config menu >> Editor >> General >> Stutter Bracket Shortcu
 | Shortcut | Replacement |
 |----------|-------------|
 | [        | (           |
-| [[       | ]           |
+| [[       | [           |
 | ]        | )           |
 | ]]       | ]           |
 
@@ -86,12 +89,7 @@ An enter keypress at the end of a line that contains a non-empty comment will co
 
 Enable via `TerosHDL config menu >> Editor >> General >> Stutter Comment Shortcuts`: true.
 
-<p align="center">
-
-| Shortcut | Replacement                                           |
-|----------|-------------------------------------------------------|
-| ---      | Line separator, defined by `TerosHDL config menu >> Editor >> General >> Stutter Block Width` |
-| ----     | Display comment (surrounded by line separators)       |
-
-</p>
+Pressing Enter at the end of a non-empty `//` comment continues the comment
+on the next line. Press Enter again on the empty comment line to cancel it.
+The `---` and `----` shortcuts described above are only available for VHDL.
 
