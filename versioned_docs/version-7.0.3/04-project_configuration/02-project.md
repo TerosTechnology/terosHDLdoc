@@ -25,7 +25,7 @@ and more. Here is a summary table with all the options:
 | Create an empty TL-Verilog project        | Start a new project with a setup for TL-Verilog development. |
 | Load an existing TL-Verilog project       | Open a previously created TL-Verilog project. |
 
-# Managing a Project
+## Managing a Project
 
 Once you have created or loaded a project, you must select it as the current project in TerosHDL. The selected
 project will be highlighted in green.

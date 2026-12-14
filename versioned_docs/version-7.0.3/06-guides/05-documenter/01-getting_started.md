@@ -6,7 +6,7 @@ description: Getting Started
 
 ## Tutorial
 
-You have [some examples](https://github.com/TerosTechnology/teroshdl-examples/tree/main/documenter/examples). Or you can add a project with all the samples from the TerosHDL project manager using [Load Example](../../04-project_configuration/02-project.md#creating-and-importing-projects)
+You have [some examples](https://github.com/TerosTechnology/teroshdl-examples/tree/main/documenter/examples). Or you can add a project with all the samples from the TerosHDL project manager using [Load Example](../../04-project_configuration/02-project.md)
 
 ## Configuration
 
