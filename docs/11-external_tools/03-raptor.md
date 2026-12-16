@@ -17,9 +17,9 @@ TerosHDL is compatible with Raptor 2023.04 (Ubuntu)
 2. Configure your Raptor binary directory in the [TerosHDL configuration](01-run.md): `TerosHDL >> Configuration >> Tools >> Raptor Design Suite >> Installation path`. E.g: `/opt/RapidSilicon/Raptor/2023.04/bin`
 3. Configure your GTKwave binary path: `TerosHDL >> Configuration >> Tools >> General >> GTKWave`. E.g: `/opt/RapidSilicon/Raptor/2023.04/bin/gtkwave/bin`
 
-## Running an implentation
+## Running an implementation
 
-1. [Create an empty project.](../04-project_configuration/02-project.md#creating-and-importing-projects)
+1. [Create an empty project.](../04-project_configuration/02-project.md)
 2. [Select the project and add your sources.](../04-project_configuration/03-sources.md#adding-sources-to-a-project)
 
 :::caution
@@ -37,7 +37,7 @@ Don't add the testbenches as source. You need to configure your testbench paths 
 
 ## Running a simulation
 
-2. In the Raptor configuration (`TerosHDL >> Configuration >> Tools >> Raptor Design Suite`) select *RTL simulation*, *Simulate Gate*...
+1. In the Raptor configuration (`TerosHDL >> Configuration >> Tools >> Raptor Design Suite`) select *RTL simulation*, *Simulate Gate*...
 
 <p align="center">
 
@@ -45,14 +45,14 @@ Don't add the testbenches as source. You need to configure your testbench paths 
 </p>
 
 
-3. Create a new empty project.
-4. Select the project.
-5. Add your desing sources and constraints files.
-6. Configure your top testbench path in: `TerosHDL >> Configuration >> Tools >> Raptor Design Suite >> Simulation top level path`. E.g: `/home/carlos/rapidsilicon/tcl_examples/counter_vhdl/testbench.vhd`.
-6. Configure other testbench sources in: `TerosHDL >> Configuration >> Tools >> Raptor Design Suite >> Other simulation sources`. E.g: `/home/carlos/rapidsilicon/tcl_examples/counter_vhdl/testbench.vhd, /home/carlos/rapidsilicon/tcl_examples/counter_vhdl/other_testbench.vhd`. If you want to add more than one source you need to put a comma: `/source/one.v, /source/two.v`
-7. Run Raptor
-8. Open your waveform from the Output View.
-9. If, in the outputs view, you click in `Summary >> Build folder` TerosHDL will open your Raptor project folder.
+2. Create and select a project.
+3. Add your design sources and constraints files, and select the design top level.
+4. Set the testbench path in **Tools > Raptor Design Suite > Simulation top
+   level path**.
+5. Add any additional testbench files in **Other simulation sources**, separated
+   by commas.
+6. Run Raptor and open the waveform from the output view. **Summary > Build
+   folder** opens the generated project folder.
 
 <p align="center">
 
@@ -62,7 +62,7 @@ Don't add the testbenches as source. You need to configure your testbench paths 
 
 ## Running a Raptor project sample
 
-You can add a Raptor project sample from [the TerosHDL menu](../04-project_configuration/02-project.md#creating-and-importing-projects):
+You can add a Raptor project sample from [the TerosHDL menu](../04-project_configuration/02-project.md):
 
 - raptor_counter
 - raptor_counter_vhdl

@@ -2,36 +2,52 @@
 description: Go to definition
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Go to definition
 
-Go to Definition allows HDL designers to quickly navigate to the location in the code where a particular function, variable, or other element is defined. This feature is especially useful when working with large codebases or unfamiliar code, where it may be difficult to manually search for the definition of a specific element.
+Go to Definition navigates from a symbol to its declaration. For example, place
+the cursor on a signal reference and use the command to find its declaration.
+Depending on the language provider and project, the definition may be in the
+same file or another file.
 
-When a designer selects an element in the code editor, TerosHDL analyzes the code and navigates to the location where that element is defined. This may involve jumping to another file, function, or module, depending on the structure of the code.
+## Usage
 
-Go to Definition can be triggered in a variety of ways:
+Place the cursor on a symbol and use one of the editor commands:
 
-- You can go to the definition of a symbol by pressing `F12`
-- You can jump to the definition with `Ctrl+Click` or open the definition to the side with `Ctrl+Alt+Click`
+- Press `F12` to go to its definition.
+- Use **Go to Definition** from the editor context menu.
+- Use **Open Definition to the Side** to keep both locations visible. Its
+  default shortcut is `Ctrl+K`, then `F12` on Windows/Linux, or `Cmd+K`,
+  then `F12` on macOS.
 
-Overall, Go to Definition is a powerful tool that can save developers a significant amount of time and effort when working with complex code. It helps developers navigate and understand the structure of the codebase more efficiently, which can ultimately lead to faster and more effective coding.
+Keyboard and mouse bindings can be customized in the editor.
 
+## Languages and configuration
 
-:::caution
+TerosHDL provides definition navigation for VHDL and Verilog/SystemVerilog
+files. VHDL uses VHDL-LS when available; Verilog/SystemVerilog uses Verible
+when available. TerosHDL also has a fallback provider that searches symbols in
+the current file. The definitions and cross-file navigation available depend on
+the active provider, symbol and project configuration.
 
-Jumping between files only supported in VHDL
+For VHDL, enable **Activate go to definition feature for VHDL** in
+**TerosHDL Configuration > General** and restart the editor when prompted.
+Ensure the file has the correct language mode and add relevant source files to
+the selected project. If a definition is not found, check the project and
+language server configuration.
 
-:::
-
+## Examples
 
 <p align="center">
 <i>Image 1: Go to definition Verilog Example </i>
 
-![Example Problem](/img/editor/go_to_definition_verilog.gif) 
+![Go to definition in Verilog](/img/editor/go_to_definition_verilog.gif)
 </p>
 
 
 <p align="center">
-<i>Image 2: Go to definition Verilog Example </i>
+<i>Image 2: Go to definition VHDL Example </i>
 
-![Example Problem](/img/editor/go_to_definition_vhdl.gif) 
+![Go to definition in VHDL](/img/editor/go_to_definition_vhdl.gif)
 </p>

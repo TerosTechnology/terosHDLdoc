@@ -6,8 +6,10 @@ Follow the instructions in the [project configuration section](../04-project_con
 
 ## Tool Selection
 
-1. Configure your tool in the tool tab: `Settings >> Tools >> [Your Tool]`
-2. Select your external tool: `Settings >> Tools >> Tool Selection`
+1. Select the external tool in **Configuration > Tools > General**.
+2. Configure its installation and options under **Tools > [Your Tool]**.
+3. Add sources, select a top level and run a task from **Tasks**. See the
+   [external tools overview](./index.mdx) and the tool-specific guide.
 
 ## Execution Mode
 
@@ -15,8 +17,8 @@ It allows to select how the external tool will be executed:
 
 `Settings >> Tools >> Execution Mode`
 
-- GUI: TerosHDL will open the Graphical Tool Interface.
-- Command Line: it will executed in text mode.
+- GUI: request the graphical interface when supported by the selected tool.
+- Command Line: run the tool in text mode.
 
 
 ## Waveform Viewer
@@ -27,7 +29,10 @@ Make sure that `GTKWave` is correctly configured.
 
 :::
 
-If you have selected GUI execution you can configure the Waveform Viewer for simulations: `Settings >> Tools >> Execution Mode`
+Select a waveform viewer in **Settings > Tools > General > Waveform viewer**.
+Availability depends on the selected integration and the waveform format.
 
-- Tool GUI: it will open the Tool Waveform Viewer.
-- GTKWave: it will open the wave in GTKWave.
+- GTKWave: open the waveform with the configured GTKWave installation.
+- VaporView: use the VaporView extension when installed and active.
+- Tool GUI: the generic waveform-opening command currently reports that no
+  handler is implemented for this option.

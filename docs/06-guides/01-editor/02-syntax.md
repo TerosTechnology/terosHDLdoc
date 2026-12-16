@@ -1,6 +1,9 @@
 ---
 description: Code highlighting (syntax coloring)
+slug: /guides/editor/syntaxt
 ---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Code highlighting (syntax coloring)
 

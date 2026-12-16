@@ -4,7 +4,9 @@ description: Timing Report
 
 # Timing Report
 
-After run `EarlyTiming Analysis` or `Timing Analysis (Signoff)` open the Timing Report view and click on `Generate Report`.
+After running **Early Timing Analysis** or **Timing Analysis (Signoff)**,
+open the **Timing Report** view and select **Generate Report**. The report
+depends on the selected project's timing constraints and completed run.
 
 <p align="center">
 
@@ -28,7 +30,5 @@ After run `EarlyTiming Analysis` or `Timing Analysis (Signoff)` open the Timing 
 
 ![Quartus](/img/tool_manager/tools/quartus/timing_2.png)
 </p>
-
-
 
 

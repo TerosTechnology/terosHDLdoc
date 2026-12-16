@@ -19,7 +19,7 @@ TerosHDL is compatible with Raptor 2023.04 (Ubuntu)
 
 ## Running an implentation
 
-1. [Create an empty project.](../04-project_configuration/02-project.md#creating-and-importing-projects)
+1. [Create an empty project.](../04-project_configuration/02-project.md)
 2. [Select the project and add your sources.](../04-project_configuration/03-sources.md#adding-sources-to-a-project)
 
 :::caution
@@ -62,7 +62,7 @@ Don't add the testbenches as source. You need to configure your testbench paths 
 
 ## Running a Raptor project sample
 
-You can add a Raptor project sample from [the TerosHDL menu](../04-project_configuration/02-project.md#creating-and-importing-projects):
+You can add a Raptor project sample from [the TerosHDL menu](../04-project_configuration/02-project.md):
 
 - raptor_counter
 - raptor_counter_vhdl

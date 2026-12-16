@@ -2,6 +2,7 @@
 description: Virtual Bus
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Virtual Bus
 
@@ -45,14 +46,14 @@ by default, the documenter will use ```--! ``` (in VHDL) and ```//!``` (in Veril
 
 ## Virtual Bus Syntax
 
-The syntax for the virtual bus is as follows
+Place these directives inside documentation comments, using the configured
+comment marker for the language:
 
-* To start a virtual bus, begin the group with ```//! @virtualbus BUSNAME``` and close the group with ```//! @end```
+| Syntax | Purpose |
+|---|---|
+| `@virtualbus BUSNAME` | Start a group and name the virtual bus. An optional description can follow the name. |
+| `@dir in` / `@dir out` | Specify the direction of the virtual bus. |
+| `@keepports` | Keep individual signals visible in the block diagram instead of grouping them. |
+| `@end` | End the virtual bus group. |
 
-* after the BUSNAME, you can add a description for the virtual bus.
-
-* To choose the direction of the virtual bus, add ``` @dir in``` or ``` @dir out``` respectively
-
-* If you don't want the signals to be grouped in the block diagram, you can add ```@keepports```
-
-* you can add description to each port in the virtual bus either Above or Inline with the port.
+You can describe each port in a documentation comment above it or inline.

@@ -3,6 +3,8 @@ description: What is TerosHDL?
 id: intro
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # What is TerosHDL?
 
 <p align="center">
@@ -16,15 +18,29 @@ Some tools are developed by Teros Technology organization and others come from o
 
 The IDE tries to be as much self-contained as possible and simplify the installation process.
 
-- Support for VHDL/Verilog/SystemVerilog.
-- Cross-platform: Linux, Mac, Windows.
-- Real-time error checking.
-- Smart templates for testbenches, entities...
-- Automatic documentation generation.
-- State machine viewer.
-- Code formatter.
-- Schematic viewer.
-- And many editing utilities: syntax coloring, hover, name refactoring, code folding, evaluate literals...
+## Main features
+
+TerosHDL supports VHDL, Verilog and SystemVerilog on Linux, macOS and Windows.
+Explore its main features in these guides:
+
+- [Project management](./04-project_configuration/02-project.md): create or
+  import projects and manage their sources and libraries.
+- [Editor tools](./06-guides/01-editor/02-syntax.md): syntax highlighting,
+  navigation, hover information, snippets and other editing utilities.
+- [Error checking](./06-guides/02-linter.md) and
+  [style checking](./06-guides/03-style.md): find problems in HDL code.
+- [Templates](./06-guides/04-templates.md): create HDL files from templates.
+- [Documentation generator](./06-guides/05-documenter/01-getting_started.md):
+  generate documentation from HDL sources.
+- [State machine viewer](./06-guides/07-state_machine_viewer/01-usage.md) and
+  [schematic viewer](./06-guides/08-schematic_viewer/02-usage.md): visualize
+  designs.
+- [Formatter](./06-guides/06-formatter.md): format HDL code.
+- [External tools](./11-external_tools/index.mdx): configure and run supported
+  tools from a project.
+
+Start with the [installation checklist](./02-installation_checklist/01-prerequisites.md)
+and the [walkthrough](./03-getting_started/02-walkthrough.md).
 
 <p align="center">
 

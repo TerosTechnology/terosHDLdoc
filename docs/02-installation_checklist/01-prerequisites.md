@@ -7,6 +7,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 export const PATH = '${PATH}'
 import Mermaid from '@theme/Mermaid';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Prerequisites
 
@@ -43,14 +44,25 @@ Before installing TerosHDL, you need to install some dependencies, which are sof
 4. [make](#4-make)
 5. [EDA Tools](#5-eda-tools)
 
+The tools required for a particular workflow depend on the features you use.
+The table summarizes the requirements described below:
+
+| Requirement | Required or optional | Purpose |
+|---|---|---|
+| VSCodium or VS Code | Required | Runs the TerosHDL extension. |
+| Python 3 | Required for Python-based workflows | Runs Python dependencies used by TerosHDL. |
+| `vunit-hdl` | Required for VUnit workflows | Provides the VUnit testing framework. |
+| `edalize` | Required for workflows using Edalize | Provides an interface to EDA tools. |
+| `yowasp-yosys` | Optional | Provides Yosys for the YOWASP schematic backend. |
+| `cocotb` | Optional | Provides a Python-based testbench framework. |
+| Make | Required for some external tool workflows | Runs tasks that use Make. |
+| EDA tools | Required for the selected tool-dependent features | Provide capabilities such as linting, simulation and synthesis. |
+
 ## 1. VSCodium/VSCode
 
 Install [VSCodium](https://vscodium.com/#install) or [VSCode](https://code.visualstudio.com/download).
 
 ## 2. Python3
-
-Install Python3 in your OS:
-
 
 <details>
 <summary>Windows Standalone</summary>
@@ -221,3 +233,7 @@ formal hardware verification, place & route, FPGA programming, and testing with 
 Migen, and Amaranth.
 
 After that, you only need to configure the path to the binaries.
+
+<center>
+<img src={useBaseUrl('/img/installationChecklist/inst_path_ghdl_example.png')} />
+</center>
