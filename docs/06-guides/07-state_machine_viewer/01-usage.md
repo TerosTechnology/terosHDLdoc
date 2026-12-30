@@ -31,11 +31,20 @@ This will pop up a new window with all of the state machines found in this file:
 
 <p align="center">
 
-![State Machine Window](/img/state_machine_viewer/sm-window.png) 
+<img src={useBaseUrl('/img/state_machine_viewer/sm-window-zoom.png')} width="450" alt="State Machine Window" />
 </p>
 
 
 When you click on one of the state arrows, or the state themselves; TerosHDL will highlight the corresponding code area which causes this change.
+
+### Zoom
+
+Each diagram fits the size of the panel. To see the details of a large state
+machine:
+
+- Use the **+** and **−** buttons of the diagram or the mouse wheel to zoom.
+- Drag the diagram to move it.
+- Select **Fit** to see the complete diagram again.
 
 :::tip
 Any State machines that we're detected will also be added to the documentation of the file

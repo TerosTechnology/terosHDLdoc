@@ -53,7 +53,12 @@ endmodule
 
 Open an HDL file with documentation comments and select **Module
 documentation preview** from the editor toolbar. TerosHDL opens a preview
-of the extracted documentation.
+of the extracted documentation, with the Markdown of your comments already
+rendered.
+
+Keep the preview open next to the code while you write. It is updated every
+time you save the file, so you don't need to export the documentation to check
+the result.
 
 <div align="center">
   <img
