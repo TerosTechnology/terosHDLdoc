@@ -39,7 +39,9 @@ Explore its main features in these guides:
 - [External tools](./11-external_tools/index.mdx): configure and run supported
   tools from a project.
 
-Start with the [installation checklist](./02-installation_checklist/01-prerequisites.md)
+If you are new to TerosHDL, start with the
+[quick start](./03-getting_started/00-quick_start.md). Then follow the
+[installation checklist](./02-installation_checklist/01-prerequisites.md)
 and the [walkthrough](./03-getting_started/02-walkthrough.md).
 
 <p align="center">
