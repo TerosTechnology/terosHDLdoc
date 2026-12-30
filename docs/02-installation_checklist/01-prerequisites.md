@@ -212,7 +212,7 @@ Install **make** in your system:
     <TabItem value="mac" label="Mac">
       <ul>
           1. Open a terminal window by going to Applications > Utilities > Terminal.<br /><br />
-          2. Install Xcode, which includes Make, by running the following command: <code>xcode-select</code>. This will prompt you to install the Xcode Command Line Tools, which includes Make.<br /><br />
+          2. Install Xcode, which includes Make, by running the following command: <code>xcode-select --install</code>. This will prompt you to install the Xcode Command Line Tools, which includes Make.<br /><br />
           3. Verify that Make has been installed by running the following command: <code>make -v</code>. This should display the version of Make installed on your system.<br /><br />
       </ul>
     </TabItem>

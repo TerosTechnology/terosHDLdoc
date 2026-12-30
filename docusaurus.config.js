@@ -45,29 +45,23 @@ const config = {
       ({
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
+          editUrl: 'https://github.com/TerosTechnology/terosHDLdoc/tree/main/',
           // Configuración de versionado
-          lastVersion: '7.0.3',
+          lastVersion: 'current',
           versions: {
             current: {
-              label: '8.0.0 (Next)',
-              path: '/next',
+              label: '8.0',
+              path: '/',
             },
             '7.0.3': {
               label: '7.0.3',
-              path: '/',
+              path: '/7.0.3',
             }
           }
         },
         blog: {
           showReadingTime: true,
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
+          editUrl: 'https://github.com/TerosTechnology/terosHDLdoc/tree/main/',
         },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),

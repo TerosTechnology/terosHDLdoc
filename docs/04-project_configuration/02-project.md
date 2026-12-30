@@ -7,24 +7,40 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 # Creating and Importing Projects
 
 TerosHDL allows multiple ways to create a project: empty project, load from Quartus®, from a previously saved project, 
-and more. Here is a summary table with all the options:
+and more.
+
+:::tip Which one should I choose?
+
+- Choose **Create an empty Generic project** if you have your own VHDL, Verilog
+  or SystemVerilog files.
+- Choose **Load an example project** if you only want to try TerosHDL.
+
+The [quick start](../03-getting_started/00-quick_start.md) creates a Generic
+project step by step.
+
+:::
+
+Here is a summary table with all the options:
 
 <center>
-<img src={useBaseUrl('/img/projectConfiguration/import.png')} width="450" />
+<img src={useBaseUrl('/img/projectConfiguration/project_types.png')} width="650" alt="Project types" />
 </center>
 
 
 | Action                                    | Description of the Action                                 |
 |-------------------------------------------|-----------------------------------------------------------|
-| Create an empty Generic project           | Create a new project with a generic setup.                |
+| Create an empty Generic project (recommended) | Create a new project and add your own files to it.    |
+| Load an example project                   | Copy an example to a folder and open it.                  |
 | Create an empty Intel® Quartus® Prime project | Create a new project specifically for Intel® Quartus® Prime environment. |
 | Load an existing Intel® Quartus® Prime project | Open an existing project that was created in the Intel® Quartus® Prime environment. |
 | Load project from JSON EDAM               | Import project settings and configurations from a JSON EDAM file. |
 | Load project from YAML EDAM               | Import project settings and configurations from a YAML EDAM file. |
 | Load project from VUnit run.py            | Import a project that is set up using a VUnit run.py script. |
-| Load an example project                   | Open a pre-configured example project provided within TerosHDL. |
 | Create an empty TL-Verilog project        | Start a new project with a setup for TL-Verilog development. |
-| Load an existing TL-Verilog project       | Open a previously created TL-Verilog project. |
+
+The project name can have letters, numbers, spaces, `-` and `_`. Use a name that
+describes the design, for example `fsm_example`. Two projects can't have the
+same name.
 
 :::note Quartus projects
 
@@ -36,8 +52,8 @@ warning and leaves the project unchanged. See the
 
 # Managing a Project
 
-Once you have created or loaded a project, you must select it as the current project in TerosHDL. The selected
-project will be highlighted in green.
+When you create or load a project, TerosHDL selects it as the current project. The selected
+project is highlighted in green. Click another project to change the selection.
 
 <center>
 <img src={useBaseUrl('/img/projectConfiguration/select.png')} width="450" />

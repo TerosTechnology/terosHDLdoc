@@ -12,6 +12,18 @@ Once you have added your files/libraries to the project, you must select the top
 
 Additionally, your current project and files will be used for the error checker (linter).
 
+## Source or library?
+
+The add button in the **Files** view asks what you want to add:
+
+- **Source**: your design and testbench files. This is what you need most of
+  the time.
+- **Library**: an empty VHDL library to group files. You only need it if your
+  code uses its own libraries, for example `library lib_uart;`. Files that are
+  not in a library are compiled in the default one.
+
+You can start with sources only and move the files to a library later.
+
 ## Adding sources to a project
 
 You can also add files and organize project sources by dragging and dropping
@@ -19,17 +31,17 @@ them in the **Files** view. See [Drag and drop sources](./07-drag-and-drop.md)
 for details.
 
 <center>
-<img src={useBaseUrl('/img/projectConfiguration/sources.png')} width="500"/>
+<img src={useBaseUrl('/img/projectConfiguration/add_sources.png')} width="650" alt="Options to add sources" />
 </center>
 
 <center>
 | Action                                   | Description                                             |
 |------------------------------------------|---------------------------------------------------------|
-| Browser                                  | Select files from explorer |
-| Load from list of files                            | Load list of files files into the project (see above)          |
-| Load from VUnit run.py                   | Load files from a VUnit run.py   |
+| Select files... (recommended)            | Choose one or more files from your computer             |
 | Add all HDL files from a directory and subdirectories | Add all HDL files recursively from a directory         |
-| Add all files from a directory           | Add all files from a directory                          |
+| Add all files from a directory           | Add all the files from a directory and its subdirectories, HDL or not |
+| Load from list of files                  | Load a CSV file with the list of files (see below)      |
+| Load from VUnit run.py                   | Load files from a VUnit run.py   |
 </center>
 
 :::info
@@ -80,7 +92,10 @@ Click on the add button, select library, and enter the name. Then, you can add f
 ## Selecting the toplevel
 
 Select the top level of your project so that TerosHDL can compute the hierarchy. Additionally, this top level will be 
-used when you run an external tool:
+used when you run an external tool.
+
+If you add sources to a project without a top level, TerosHDL shows a message
+to select it. You can also use the check icon next to each file:
 
 <div align="center">
   <img

@@ -12,6 +12,9 @@ opening an example project to running a simulation and inspecting its output.
 It uses the GHDL VHDL example; for a more detailed simulation tutorial, see
 [VHDL simulation with open source tools](../13-tutorials/01-vhdl.md).
 
+If you don't have any tool installed yet, start with the
+[quick start](./00-quick_start.md).
+
 Before starting, [install TerosHDL](../02-installation_checklist/02-extension.md)
 and the [prerequisites](../02-installation_checklist/01-prerequisites.md).
 Install GHDL and configure it as the external tool as described in the
@@ -51,9 +54,8 @@ include:
 1. In **Projects**, select the add project button.
 2. Choose **Load an example project**, then **GHDL**.
 3. Select a destination folder for the example files.
-4. Select the loaded project as the current project in **Projects**. Expand
-   **Files** to see its sources, including `half_adder.vhd` and
-   `half_adder_tb.vhd`.
+4. The loaded project is selected in **Projects**. Expand **Files** to see
+   its sources, including `half_adder.vhd` and `half_adder_tb.vhd`.
 5. In **Files**, select `half_adder_tb.vhd` as the top level. The
    [sources guide](../04-project_configuration/03-sources.md) explains how
    to add your own files and choose a top level.
