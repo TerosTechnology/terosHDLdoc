@@ -69,8 +69,9 @@ TerosHDL provides several Yosys tasks that follow the typical synthesis workflow
 - **Purpose**: Performs RTL synthesis to generate a gate-level netlist
 - **What it does**:
   - Converts RTL code to logic gates
-  - Maps to target technology (if specified)
-  - Generates the final synthesized netlist
+  - Maps to target technology (iCE40, ECP5 or Gowin)
+  - Generates the final synthesized netlist. [nextpnr](./07-nextpnr.md) needs it in JSON:
+    set the output JSON file of your target in the Yosys settings
 
 ## Show Schematic
 
