@@ -27,7 +27,7 @@ You can also click the `Verify Setup` button in the `Configuration` view of the 
 :::
 
 <center>
-<img src={useBaseUrl('/img/installationChecklist/verifySetup.png')} />;
+<img src={useBaseUrl('/img/installationChecklist/verifySetup.png')} />
 </center>
 
 ## Read the results
