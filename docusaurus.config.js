@@ -47,15 +47,15 @@ const config = {
           sidebarPath: require.resolve('./sidebars.js'),
           editUrl: 'https://github.com/TerosTechnology/terosHDLdoc/tree/main/',
           // Configuración de versionado
-          lastVersion: '7.0.3',
+          lastVersion: 'current',
           versions: {
             current: {
-              label: '8.0.0 (Next)',
-              path: '/next',
+              label: '8.0',
+              path: '/',
             },
             '7.0.3': {
               label: '7.0.3',
-              path: '/',
+              path: '/7.0.3',
             }
           }
         },
